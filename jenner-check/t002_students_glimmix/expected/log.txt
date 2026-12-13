@@ -1,0 +1,74 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          libname GSDATA "%sysfunc(pathname(work))";
+NOTE: Library GSDATA assigned path=/tmp/work/r_6fa3a9090b184e6c84f9c80caea9c5c6/work/9c5c6d32-81e3-4da2-a211-de6d38e53e6d.
+4
+5          /* Mock input standing in for the PROC IMPORT of studentsdata.csv plus the
+6             pre-processing steps: a 100-row sample of the CSV, with the columns already
+7             named raceEthnicity, prepCourse, ..., and totalScore and passed derived. */
+8          data GSDATA.studentsdata;
+9          	infile datalines dsd dlm='|' truncover;
+10         	length gender $ 6 raceEthnicity $ 8 prntEduLvl $ 20 lunch $ 14 prepCourse $ 10;
+11         	input gender raceEthnicity prntEduLvl lunch prepCourse mathScore readingScore writingScore;
+12         	totalScore = round(((mathScore + writingScore + readingScore)/3),1);
+13         	passed = (mathScore > 60);
+14         	datalines;
+115        ;
+116        run;
+
+NOTE: The data set GSDATA.STUDENTSDATA has 100 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117
+118        *Q2;
+119        *2.a) logistic regression with prepCourse;
+120        proc glimmix data=GSDATA.studentsdata ;
+121        	class prepCourse;
+122        	model passed(ref="0")= prepCourse/ dist=binary link=logit solution ;
+123        run;
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: PROCEDURE GLIMMIX used (Total process time):
+      real time           0.24 seconds
+      cpu time            0.22 seconds
+      
+
+124
+125        * 2.b) logistic regression;
+126        proc glimmix data=GSDATA.studentsdata ;
+127        	class gender raceEthnicity prntEduLvl lunch prepCourse;
+128        	model passed(ref="0")= gender raceEthnicity prntEduLvl lunch prepCourse / dist=binary link=logit solution;
+129        run;
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: PROCEDURE GLIMMIX used (Total process time):
+      real time           0.22 seconds
+      cpu time            0.22 seconds
+      
+
+130
+131        *2.c) same odds for all race/Ethnicity groups;
+132        proc glimmix data=GSDATA.studentsdata ;
+133        	class raceEthnicity;
+134        	model passed = raceEthnicity /dist = binary link=logit solution;
+135        run;
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: PROCEDURE GLIMMIX used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.20 seconds
+      
+
+136
+137        * 2.d) add interactions between prntEduLvl and prepCourse;
+138        proc glimmix data=GSDATA.studentsdata ;
+139        	class gender raceEthnicity prntEduLvl lunch prepCourse;
+140        	model passed(ref="0")= gender raceEthnicity prntEduLvl lunch prepCourse prepCourse*prntEduLvl / dist=binary link=logit solution ;
+141        run;
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: PROCEDURE GLIMMIX used (Total process time):
+      real time           0.24 seconds
+      cpu time            0.24 seconds
+      
+

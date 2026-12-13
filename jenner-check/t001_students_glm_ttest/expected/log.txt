@@ -1,0 +1,72 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          libname GSDATA "%sysfunc(pathname(work))";
+NOTE: Library GSDATA assigned path=/tmp/work/r_718142607de5403282ff98f460227927/work/b9df2bdc-53a9-4555-a3a3-5bdf965092d9.
+4
+5          /* Mock input standing in for the PROC IMPORT of studentsdata.csv plus the
+6             pre-processing steps: a 100-row sample of the CSV, with the columns already
+7             named raceEthnicity, prepCourse, ..., and totalScore and passed derived. */
+8          data GSDATA.studentsdata;
+9          	infile datalines dsd dlm='|' truncover;
+10         	length gender $ 6 raceEthnicity $ 8 prntEduLvl $ 20 lunch $ 14 prepCourse $ 10;
+11         	input gender raceEthnicity prntEduLvl lunch prepCourse mathScore readingScore writingScore;
+12         	totalScore = round(((mathScore + writingScore + readingScore)/3),1);
+13         	passed = (mathScore > 60);
+14         	datalines;
+115        ;
+116        run;
+
+NOTE: The data set GSDATA.STUDENTSDATA has 100 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117
+118        *Q1 a);
+119        *fitting linear regression model;
+120        proc glm data=GSDATA.studentsdata;
+121        	class gender prepCourse prntEduLvl raceEthnicity;
+122        	model totalScore=gender prepCourse prntEduLvl  / ss3 solution clparm ;
+123        	output out=residuals predicted=pred rstudent=dsresid;
+124        run;
+125
+126        *Q1 c);
+127        * fitting linear regression model where HIGH SCHHOL is the parental level of education  ;
+128        proc glm data=GSDATA.studentsdata;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+129        	class gender raceEthnicity prntEduLvl(ref='high school') lunch prepCourse;
+130        	model totalScore=gender raceEthnicity prntEduLvl lunch prepCourse  / ss3 solution clparm;
+131        	output out=residuals predicted=pred rstudent=dsresid;
+132        run;
+133
+134        *Q1 d);
+135        proc glm data=GSDATA.studentsdata;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+136        	class lunch;
+137        	model totalScore=lunch  / ss3 solution clparm ;
+138        run;
+139
+140        proc ttest data=GSDATA.studentsdata;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+141        	class lunch;
+142        	var totalScore;
+143        run;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.31 seconds
+      cpu time            0.29 seconds
+      
+
