@@ -1,0 +1,104 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          libname GSDATA "%sysfunc(pathname(work))";
+NOTE: Library GSDATA assigned path=/tmp/work/r_459b7c01046043f69e9f7566acde811e/work/5374adbb-cd7f-44a3-8616-20b62b77d651.
+4
+5          /* Mock input standing in for the PROC IMPORT of weatherAUS_clean.csv:
+6             the first 19 days of each of the five stations, with the columns the models use. */
+7          data GSDATA.raindata;
+8          	infile datalines dsd dlm='|' truncover;
+9          	length Location $ 16 WindDir3pm $ 3 RainTomorrow $ 3;
+10         	input Location day MinTemp MaxTemp Rainfall Evaporation Sunshine WindDir3pm Humidity3pm RainTomorrow;
+11         	datalines;
+95         ;
+96         run;
+
+NOTE: The data set GSDATA.RAINDATA has 83 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+97
+98         *For raindata;
+99         data GSDATA.raindata;
+100        	set GSDATA.raindata;
+101        	if RainTomorrow = "Yes"
+102        		then RainTomorrow = 1;
+103        	else RainTomorrow = 0;
+104        run;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      102:23   103:22
+
+NOTE: There were 83 observations read from the data set GSDATA.RAINDATA.
+NOTE: The data set GSDATA.RAINDATA has 83 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+105
+106        *Q3 a)[only used by us to get the SAS output presented in the homework] ;
+107        proc mixed data=GSDATA.raindata method=reml covtest;
+108        	class WindDir3pm Location;
+109        	model Rainfall =  MaxTemp Humidity3pm WindDir3pm  /solution cl;
+110        	repeated / subject=Location type=cs r=1 rcorr=1;
+111        run;
+NOTE: Convergence criteria met.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.29 seconds
+      cpu time            0.26 seconds
+      
+
+112
+113        * 3.b) Fitting Basic Linear Regression;
+114        proc mixed data=GSDATA.raindata method=reml ;
+115        	class WindDir3pm;
+116        	model Rainfall = MinTemp MaxTemp Evaporation Humidity3pm Sunshine WindDir3pm/solution cl;
+117        run;
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.20 seconds
+      
+
+118
+119        * 3.d) Structuring our days;
+120        data temp;
+121        	set GSDATA.raindata;
+122        	tcat=day;
+123        run;
+
+NOTE: There were 83 observations read from the data set GSDATA.RAINDATA.
+NOTE: The data set WORK.TEMP has 83 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+124
+125        * Regression with an AR(1) correlation structure on the errors;
+126        proc mixed data=temp method=reml covtest;
+127        	class WindDir3pm tcat Location;
+128        	model Rainfall = MinTemp MaxTemp Humidity3pm WindDir3pm day /solution cl;
+129        	repeated tcat / subject=Location type=ar(1) r=1 rcorr=1;
+130        run;
+NOTE: Convergence criteria met.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.28 seconds
+      cpu time            0.28 seconds
+      
+
+131
+132        * 3.e) Regression with an CS correlation structure on the errors;
+133        proc mixed data=temp method=reml covtest;
+134        	class WindDir3pm tcat Location;
+135        	model Rainfall = MinTemp MaxTemp Humidity3pm WindDir3pm day /solution cl;
+136        	repeated tcat / subject=Location type=cs r=1 rcorr=1;
+137        run;
+NOTE: Convergence criteria met.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.23 seconds
+      
+

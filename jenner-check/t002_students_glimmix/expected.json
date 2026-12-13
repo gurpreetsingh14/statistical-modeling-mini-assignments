@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-13T08:10:16.938790Z",
+  "_captured_run_id": "r_6fa3a9090b184e6c84f9c80caea9c5c6",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set GSDATA.STUDENTSDATA has 100 observations and 10 variables.",
+    "NOTE: PROCEDURE GLIMMIX used (Total process time):",
+    "NOTE: PROCEDURE GLIMMIX used (Total process time):",
+    "NOTE: PROCEDURE GLIMMIX used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

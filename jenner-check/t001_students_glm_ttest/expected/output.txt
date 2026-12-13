@@ -1,0 +1,184 @@
+                                                   The Jenner System               08:09 Sunday, December 13, 2026     1
+
+                                                   The GLM Procedure
+                                                Class Level Information                                
+
+                 Class            Levels  Values                                                       
+                 -------------  --------  -------------------------------------------------------------
+                 gender                2  female male                                                  
+                 prepCourse            2  completed none                                               
+                 prntEduLvl            4  associates_degree bachelors_degree high_school masters_degree
+                 raceEthnicity         4  group_B group_C group_D group_E                              
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                   The GLM Procedure
+                                            Dependent Variable: totalScore                     
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   5   1877.73056    375.54611      2.14    0.0674
+                        Error                  94  16501.57944    175.54872                    
+                        Corrected Total        99  18379.31000                                 
+
+                                     R-Square  Coeff Var  Root MSE  totalScore Mean
+                                     --------  ---------  --------  ---------------
+                                     0.102165   19.88516  13.24948         66.63000
+
+                           Source            DF  Type III SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           gender             1     1.817253     1.817253      0.01    0.9192
+                           prepCourse         1  1075.345925  1075.345925      6.13    0.0151
+                           prntEduLvl         3   449.428582   149.809527      0.85    0.4682
+
+                                                   Standard                                                        
+    Parameter                          Estimate       Error   t Value  Pr > |t|  95% Confidence Limits             
+    ----------------------------  -------------  ----------  --------  --------  ---------------------  -----------
+    Intercept                     69.35492243 B  4.55565455     15.22    <.0001            60.30956353  78.40028133
+    gender female                  0.27646468 B  2.71725768      0.10    0.9192            -5.11871414   5.67164350
+    gender male                    0.00000000 B           .         .         .                                    
+    prepCourse completed           7.45054973 B  3.01032269      2.48    0.0151             1.47348347  13.42761600
+    prepCourse none                0.00000000 B           .         .         .                                    
+    prntEduLvl associates_degree  -4.20296687 B  4.49130857     -0.94    0.3518           -13.12056532   4.71463158
+    prntEduLvl bachelors_degree   -6.26560461 B  4.82945103     -1.30    0.1977           -15.85459283   3.32338361
+    prntEduLvl high_school        -6.97422691 B  4.62535908     -1.51    0.1350           -16.15798578   2.20953196
+    prntEduLvl masters_degree      0.00000000 B           .         .         .                                    
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+
+                                                   The Jenner System               08:09 Sunday, December 13, 2026     2
+
+                                                   The GLM Procedure
+                                                Class Level Information                                
+
+                 Class            Levels  Values                                                       
+                 -------------  --------  -------------------------------------------------------------
+                 gender                2  female male                                                  
+                 raceEthnicity         4  group_B group_C group_D group_E                              
+                 prntEduLvl            4  associates_degree bachelors_degree high_school masters_degree
+                 lunch                 2  free_reduced standard                                        
+                 prepCourse            2  completed none                                               
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                   The GLM Procedure
+                                            Dependent Variable: totalScore                     
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   9   3835.45182    426.16131      2.64    0.0093
+                        Error                  90  14543.85818    161.59842                    
+                        Corrected Total        99  18379.31000                                 
+
+                                     R-Square  Coeff Var  Root MSE  totalScore Mean
+                                     --------  ---------  --------  ---------------
+                                     0.208683   19.07870  12.71214         66.63000
+
+                         Source               DF  Type III SS  Mean Square   F Value    Pr > F
+                         -------------  --------  -----------  -----------  --------  --------
+                         gender                1     3.529069     3.529069      0.02    0.8828
+                         raceEthnicity         3    28.364325     9.454775      0.06    0.9813
+                         prntEduLvl            3   717.307216   239.102405      1.48    0.2254
+                         lunch                 1  1933.687650  1933.687650     11.97    0.0008
+                         prepCourse            1  1188.868448  1188.868448      7.36    0.0080
+
+                                                   Standard                                                        
+    Parameter                          Estimate       Error   t Value  Pr > |t|  95% Confidence Limits             
+    ----------------------------  -------------  ----------  --------  --------  ---------------------  -----------
+    Intercept                     73.47339055 B  5.52467142     13.30    <.0001            62.49766650  84.44911461
+    gender female                  0.39790792 B  2.69259527      0.15    0.8828            -4.95140255   5.74721839
+    gender male                    0.00000000 B           .         .         .                                    
+    raceEthnicity group_B         -0.43930456 B  4.48643909     -0.10    0.9222            -9.35239888   8.47378976
+    raceEthnicity group_C          0.89158328 B  4.04600476      0.22    0.8261            -7.14651136   8.92967793
+    raceEthnicity group_D         -0.22080000 B  4.07740934     -0.05    0.9569            -8.32128533   7.87968533
+    raceEthnicity group_E          0.00000000 B           .         .         .                                    
+    prntEduLvl associates_degree  -4.64680722 B  4.39425653     -1.06    0.2931           -13.37676479   4.08315035
+    prntEduLvl bachelors_degree   -5.37050022 B  4.75312046     -1.13    0.2615           -14.81340363   4.07240318
+    prntEduLvl high_school        -9.06951208 B  4.50670486     -2.01    0.0472           -18.02286788  -0.11615627
+    prntEduLvl masters_degree      0.00000000 B           .         .         .                                    
+    lunch free_reduced            -9.19343537 B  2.65768329     -3.46    0.0008           -14.47338710  -3.91348363
+    lunch standard                 0.00000000 B           .         .         .                                    
+    prepCourse completed           7.93144423 B  2.92417887      2.71    0.0080             2.12205251  13.74083595
+    prepCourse none                0.00000000 B           .         .         .                                    
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+
+                                                   The Jenner System               08:09 Sunday, December 13, 2026     3
+
+                                                   The GLM Procedure
+                                                Class Level Information         
+
+                                       Class       Levels  Values               
+                                       --------  --------  ---------------------
+                                       lunch            2  free_reduced standard
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                   The GLM Procedure
+                                            Dependent Variable: totalScore                     
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1   1520.56041   1520.56041      8.84    0.0037
+                        Error                  98  16858.74959    172.02806                    
+                        Corrected Total        99  18379.31000                                 
+
+                                     R-Square  Coeff Var  Root MSE  totalScore Mean
+                                     --------  ---------  --------  ---------------
+                                     0.082732   19.68475  13.11595         66.63000
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            lunch            1  1520.560411  1520.560411      8.84    0.0037
+
+                                              Standard                                                        
+         Parameter                Estimate       Error   t Value  Pr > |t|  95% Confidence Limits             
+         ------------------  -------------  ----------  --------  --------  ---------------------  -----------
+         Intercept           69.94827586 B  1.72220817     40.62    <.0001            66.53060980  73.36594193
+         lunch free_reduced  -7.90065681 B  2.65742490     -2.97    0.0037           -13.17423004  -2.62708359
+         lunch standard       0.00000000 B           .         .         .                                    
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+
+                                                   The Jenner System               08:09 Sunday, December 13, 2026     4
+
+                                                  The TTEST Procedure
+                                                 Variable:  totalScore
+
+                lunch         Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                ------------  -------------  --------  --------  --------  --------  --------  --------
+                free_reduced                       42   62.0476   12.9764    2.0023   38.0000   98.0000
+                standard                           58   69.9483   13.2154    1.7353   40.0000   99.0000
+                Diff (1-2)    Pooled                    -7.9007   13.1159    2.6574                    
+                Diff (1-2)    Satterthwaite             -7.9007              2.6496                    
+
+                lunch         Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+                ------------  -------------  --------  --------  --------  --------  --------  --------
+                free_reduced                  62.0476   58.0039   66.0914   12.9764   10.6771   16.5471
+                standard                      69.9483   66.4735   73.4231   13.2154   11.1724   16.1798
+                Diff (1-2)    Pooled          -7.9007  -13.1742   -2.6271   13.1159   11.5088   15.2490
+                Diff (1-2)    Satterthwaite   -7.9007  -13.1650   -2.6363                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            98     -2.97    0.0037
+                                 Satterthwaite  Unequal      89.429     -2.98    0.0037
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        57        41      1.04    0.9129
+

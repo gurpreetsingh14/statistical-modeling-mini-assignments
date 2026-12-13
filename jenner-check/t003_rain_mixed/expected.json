@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-13T08:10:16.939295Z",
+  "_captured_run_id": "r_459b7c01046043f69e9f7566acde811e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set GSDATA.RAINDATA has 83 observations and 10 variables.",
+    "NOTE: The data set GSDATA.RAINDATA has 83 observations and 10 variables.",
+    "NOTE: PROCEDURE MIXED used (Total process time):",
+    "NOTE: PROCEDURE MIXED used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

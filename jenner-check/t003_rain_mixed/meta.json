@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_rain_mixed",
+  "source_file": "Final Project.sas",
+  "source_blob_sha": "041b9adf14cf626d46f0d5b501bf13ed0ac28bfd",
+  "source_commit": "8f37d807c92c154d8aa58f2da6de59bbb06910fc",
+  "notes": "Q3: the RainTomorrow recode and the four PROC MIXED models (CS and AR(1) covariance structures) on the first 19 days of each station in weatherAUS_clean.csv."
+}

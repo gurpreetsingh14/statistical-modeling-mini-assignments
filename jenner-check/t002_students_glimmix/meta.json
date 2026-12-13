@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_students_glimmix",
+  "source_file": "Final Project.sas",
+  "source_blob_sha": "041b9adf14cf626d46f0d5b501bf13ed0ac28bfd",
+  "source_commit": "8f37d807c92c154d8aa58f2da6de59bbb06910fc",
+  "notes": "Q2: the four PROC GLIMMIX logistic models for passed, on a 100-row sample of studentsdata.csv with preprocessing columns pre-built in a mock data step."
+}

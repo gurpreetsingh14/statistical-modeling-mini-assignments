@@ -1,0 +1,406 @@
+                                                   The Jenner System               08:09 Sunday, December 13, 2026     1
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information               
+
+                                     Data Set                   GSDATA.STUDENTSDATA
+                                     Response Variable          passed             
+                                     Response Distribution      Binary             
+                                     Link Function              Logit              
+                                     Variance Function          Default            
+                                     Variance Matrix            Diagonal           
+                                     Estimation Technique       Maximum Likelihood 
+                                     Degrees of Freedom Method  Residual           
+
+                                                Class Level Information       
+
+                                          Class         Levels  Values        
+                                          ----------  --------  --------------
+                                          prepCourse         2  completed none
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                    Response Profile            
+
+                                        Ordered Value  passed    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      38
+                                                    2  1                      62
+
+                           The GLIMMIX procedure is modeling the probability that passed='1'.
+
+                                                       Dimensions           
+
+                                            Columns in X                   3
+                                            Columns in Z                   0
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject          100
+
+                                                Optimization Information         
+
+                                       Optimization Technique      Newton-Raphson
+                                       Parameters in Optimization               2
+                                       Lower Boundaries                         0
+                                       Upper Boundaries                         0
+                                       Fixed Effects                 Not Profiled
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            2  66.304708038           .  5.486056
+                                  1         0            1  65.442191304  0.86251673   0.21268
+                                  2         0            1  65.438970798  0.00322051  0.001398
+                                  3         0            1  65.438970629  0.00000017         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Log Likelihood           130.88
+                                           AIC  (smaller is better)    134.88
+                                           AICC (smaller is better)    135.00
+                                           BIC  (smaller is better)    140.09
+                                           CAIC (smaller is better)    142.09
+                                           HQIC (smaller is better)    136.99
+                                           Pearson Chi-Square          100.00
+                                           Pearson Chi-Square / DF       1.02
+
+                                                  Parameter Estimates                              
+
+                     Effect      prepCourse  Estimate  Standard Error        DF   t Value  Pr > |t|
+                     ----------  ----------  --------  --------------  --------  --------  --------
+                     Intercept                 0.3124          0.2403        98      1.30    0.1966
+                     prepCourse  completed     0.6527          0.4799        98      1.36    0.1770
+                     prepCourse  none               0               .         .         .         .
+
+                                            Type III Tests of Fixed Effects          
+
+                                   Effect        Num DF    Den DF   F Value    Pr > F
+                                   ----------  --------  --------  --------  --------
+                                   prepCourse         1        98      1.85    0.1770
+
+
+                                                   The Jenner System               08:09 Sunday, December 13, 2026     2
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information               
+
+                                     Data Set                   GSDATA.STUDENTSDATA
+                                     Response Variable          passed             
+                                     Response Distribution      Binary             
+                                     Link Function              Logit              
+                                     Variance Function          Default            
+                                     Variance Matrix            Diagonal           
+                                     Estimation Technique       Maximum Likelihood 
+                                     Degrees of Freedom Method  Residual           
+
+                                                Class Level Information                                
+
+                 Class            Levels  Values                                                       
+                 -------------  --------  -------------------------------------------------------------
+                 gender                2  female male                                                  
+                 raceEthnicity         4  group_B group_C group_D group_E                              
+                 prntEduLvl            4  associates_degree bachelors_degree high_school masters_degree
+                 lunch                 2  free_reduced standard                                        
+                 prepCourse            2  completed none                                               
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                    Response Profile            
+
+                                        Ordered Value  passed    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      38
+                                                    2  1                      62
+
+                           The GLIMMIX procedure is modeling the probability that passed='1'.
+
+                                                       Dimensions           
+
+                                            Columns in X                  15
+                                            Columns in Z                   0
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject          100
+
+                                                Optimization Information         
+
+                                       Optimization Technique      Newton-Raphson
+                                       Parameters in Optimization              10
+                                       Lower Boundaries                         0
+                                       Upper Boundaries                         0
+                                       Fixed Effects                 Not Profiled
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            2  59.623721693           .  5.793362
+                                  1         0            1  55.850251554  3.77347014  1.091782
+                                  2         0            1  55.636877702  0.21337385  0.093156
+                                  3         0            1  55.634998923  0.00187878  0.000922
+                                  4         0            1  55.634998732  0.00000019         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Log Likelihood           111.27
+                                           AIC  (smaller is better)    131.27
+                                           AICC (smaller is better)    133.74
+                                           BIC  (smaller is better)    157.32
+                                           CAIC (smaller is better)    167.32
+                                           HQIC (smaller is better)    141.81
+                                           Pearson Chi-Square           97.17
+                                           Pearson Chi-Square / DF       1.08
+
+                                                            Parameter Estimates                                                            
+
+Effect         gender    raceEthnicity  prntEduLvl         lunch         prepCourse  Estimate  Standard Error        DF   t Value  Pr > |t|
+-------------  --------  -------------  -----------------  ------------  ----------  --------  --------------  --------  --------  --------
+Intercept                                                                              2.4483          1.0449        90      2.34    0.0213
+gender         female                                                                 -1.3966          0.5142        90     -2.72    0.0079
+gender         male                                                                         0               .         .         .         .
+raceEthnicity            group_B                                                      0.01894          0.8363        90      0.02    0.9820
+raceEthnicity            group_C                                                       0.1287          0.7594        90      0.17    0.8658
+raceEthnicity            group_D                                                      -0.3842          0.7410        90     -0.52    0.6054
+raceEthnicity            group_E                                                            0               .         .         .         .
+prntEduLvl                              associates_degree                             -1.0851          0.8140        90     -1.33    0.1859
+prntEduLvl                              bachelors_degree                              -0.3796          0.8602        90     -0.44    0.6601
+prntEduLvl                              high_school                                   -0.6632          0.8350        90     -0.79    0.4291
+prntEduLvl                              masters_degree                                      0               .         .         .         .
+lunch                                                      free_reduced               -1.4406          0.4844        90     -2.97    0.0038
+lunch                                                      standard                         0               .         .         .         .
+prepCourse                                                               completed     0.9242          0.5726        90      1.61    0.1100
+prepCourse                                                               none               0               .         .         .         .
+
+                                            Type III Tests of Fixed Effects           
+
+                                 Effect           Num DF    Den DF   F Value    Pr > F
+                                 -------------  --------  --------  --------  --------
+                                 gender                1        90      7.38    0.0079
+                                 raceEthnicity         3        90      0.28    0.8403
+                                 prntEduLvl            3        90      0.77    0.5112
+                                 lunch                 1        90      8.85    0.0038
+                                 prepCourse            1        90      2.61    0.1100
+
+
+                                                   The Jenner System               08:09 Sunday, December 13, 2026     3
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information               
+
+                                     Data Set                   GSDATA.STUDENTSDATA
+                                     Response Variable          passed             
+                                     Response Distribution      Binary             
+                                     Link Function              Logit              
+                                     Variance Function          Default            
+                                     Variance Matrix            Diagonal           
+                                     Estimation Technique       Maximum Likelihood 
+                                     Degrees of Freedom Method  Residual           
+
+                                                Class Level Information                 
+
+                                Class            Levels  Values                         
+                                -------------  --------  -------------------------------
+                                raceEthnicity         4  group_B group_C group_D group_E
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                    Response Profile            
+
+                                        Ordered Value  passed    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      38
+                                                    2  1                      62
+
+                           The GLIMMIX procedure is modeling the probability that passed='0'.
+
+                                                       Dimensions           
+
+                                            Columns in X                   5
+                                            Columns in Z                   0
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject          100
+
+                                                Optimization Information         
+
+                                       Optimization Technique      Newton-Raphson
+                                       Parameters in Optimization               4
+                                       Lower Boundaries                         0
+                                       Upper Boundaries                         0
+                                       Fixed Effects                 Not Profiled
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            2  66.804021895           .  5.456907
+                                  1         0            1  66.123468936  0.68055296  0.129059
+                                  2         0            1  66.122842521  0.00062641  0.000201
+                                  3         0            1  66.122842519  0.00000000         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Log Likelihood           132.25
+                                           AIC  (smaller is better)    140.25
+                                           AICC (smaller is better)    140.67
+                                           BIC  (smaller is better)    150.67
+                                           CAIC (smaller is better)    154.67
+                                           HQIC (smaller is better)    144.46
+                                           Pearson Chi-Square          100.00
+                                           Pearson Chi-Square / DF       1.04
+
+                                                  Parameter Estimates                                 
+
+                  Effect         raceEthnicity  Estimate  Standard Error        DF   t Value  Pr > |t|
+                  -------------  -------------  --------  --------------  --------  --------  --------
+                  Intercept                      -0.6931          0.5477        96     -1.27    0.2088
+                  raceEthnicity  group_B        -3.1E-15          0.7171        96     -0.00    1.0000
+                  raceEthnicity  group_C          0.2624          0.6534        96      0.40    0.6889
+                  raceEthnicity  group_D          0.3677          0.6576        96      0.56    0.5774
+                  raceEthnicity  group_E               0               .         .         .         .
+
+                                            Type III Tests of Fixed Effects           
+
+                                 Effect           Num DF    Den DF   F Value    Pr > F
+                                 -------------  --------  --------  --------  --------
+                                 raceEthnicity         3        96      0.19    0.9048
+
+
+                                                   The Jenner System               08:09 Sunday, December 13, 2026     4
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information               
+
+                                     Data Set                   GSDATA.STUDENTSDATA
+                                     Response Variable          passed             
+                                     Response Distribution      Binary             
+                                     Link Function              Logit              
+                                     Variance Function          Default            
+                                     Variance Matrix            Diagonal           
+                                     Estimation Technique       Maximum Likelihood 
+                                     Degrees of Freedom Method  Residual           
+
+                                                Class Level Information                                
+
+                 Class            Levels  Values                                                       
+                 -------------  --------  -------------------------------------------------------------
+                 gender                2  female male                                                  
+                 raceEthnicity         4  group_B group_C group_D group_E                              
+                 prntEduLvl            4  associates_degree bachelors_degree high_school masters_degree
+                 lunch                 2  free_reduced standard                                        
+                 prepCourse            2  completed none                                               
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                    Response Profile            
+
+                                        Ordered Value  passed    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      38
+                                                    2  1                      62
+
+                           The GLIMMIX procedure is modeling the probability that passed='1'.
+
+                                                       Dimensions           
+
+                                            Columns in X                  23
+                                            Columns in Z                   0
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject          100
+
+                                                Optimization Information         
+
+                                       Optimization Technique      Newton-Raphson
+                                       Parameters in Optimization              13
+                                       Lower Boundaries                         0
+                                       Upper Boundaries                         0
+                                       Fixed Effects                 Not Profiled
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            2  58.603423248           .  5.836451
+                                  1         0            1  54.085588463  4.51783479  1.231158
+                                  2         0            1  53.568728575  0.51685989  0.227721
+                                  3         0            1  53.457935696  0.11079288  0.059728
+                                  4         0            1  53.419959581  0.03797612  0.021529
+                                  5         0            1  53.406258475  0.01370111  0.007898
+                                  6         0            1  53.401253561  0.00500491  0.002903
+                                  7         0            1  53.399417106  0.00183645  0.001067
+                                  8         0            1  53.398742153  0.00067495  0.000393
+                                  9         0            1  53.398493938  0.00024821  0.000144
+                                 10         0            1  53.398402636  0.00009130  0.000053
+                                 11         0            1   53.39836905  0.00003359   0.00002
+                                 12         0            1  53.398356695  0.00001236         0
+                                 13         0            1  53.398352149  0.00000455         0
+                                 14         0            1  53.398350477  0.00000167         0
+                                 15         0            1  53.398349862  0.00000062         0
+                                 16         0            1  53.398349636  0.00000023         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Log Likelihood           106.80
+                                           AIC  (smaller is better)    132.80
+                                           AICC (smaller is better)    137.03
+                                           BIC  (smaller is better)    166.66
+                                           CAIC (smaller is better)    179.66
+                                           HQIC (smaller is better)    146.50
+
+                                                                Parameter Estimates                                                                
+
+Effect                 gender    raceEthnicity  prntEduLvl         lunch         prepCourse  Estimate  Standard Error        DF   t Value  Pr > |t|
+---------------------  --------  -------------  -----------------  ------------  ----------  --------  --------------  --------  --------  --------
+Intercept                                                                                      1.8454          1.1326        87      1.63    0.1068
+gender                 female                                                                 -1.3823          0.5264        87     -2.63    0.0102
+gender                 male                                                                         0               .         .         .         .
+raceEthnicity                    group_B                                                      -0.1494          0.8788        87     -0.17    0.8654
+raceEthnicity                    group_C                                                      -0.1134          0.8349        87     -0.14    0.8922
+raceEthnicity                    group_D                                                      -0.5033          0.7854        87     -0.64    0.5233
+raceEthnicity                    group_E                                                            0               .         .         .         .
+prntEduLvl                                      associates_degree                             -0.2153          1.0304        87     -0.21    0.8349
+prntEduLvl                                      bachelors_degree                               0.4860          1.0254        87      0.47    0.6367
+prntEduLvl                                      high_school                                    0.2816          0.9929        87      0.28    0.7774
+prntEduLvl                                      masters_degree                                      0               .         .         .         .
+lunch                                                              free_reduced               -1.5472          0.5015        87     -3.08    0.0027
+lunch                                                              standard                         0               .         .         .         .
+prepCourse                                                                       completed    40.6435        38684513        87      0.00    1.0000
+prepCourse                                                                       none               0               .         .         .         .
+prntEduLvl*prepCourse                           associates_degree                completed   -39.9145        38684513        87     -0.00    1.0000
+prntEduLvl*prepCourse                           associates_degree                none               0               .         .         .         .
+prntEduLvl*prepCourse                           bachelors_degree                 completed   -40.0220        38684513        87     -0.00    1.0000
+prntEduLvl*prepCourse                           bachelors_degree                 none               0               .         .         .         .
+prntEduLvl*prepCourse                           high_school                      completed   -40.6652        38684513        87     -0.00    1.0000
+prntEduLvl*prepCourse                           high_school                      none               0               .         .         .         .
+prntEduLvl*prepCourse                           masters_degree                   completed          0               .         .         .         .
+prntEduLvl*prepCourse                           masters_degree                   none               0               .         .         .         .
+
+                                            Type III Tests of Fixed Effects               
+
+                             Effect                   Num DF    Den DF   F Value    Pr > F
+                             ---------------------  --------  --------  --------  --------
+                             gender                        1        87      6.89    0.0102
+                             raceEthnicity                 3        87      0.22    0.8856
+                             prntEduLvl                    1        87      0.00    1.0000
+                             lunch                         1        87      9.52    0.0027
+                             prepCourse                    1        87      0.00    1.0000
+                             prntEduLvl*prepCourse         1        87      0.00    1.0000
+
